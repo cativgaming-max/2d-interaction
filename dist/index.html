@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101314">
+<meta name="description" content="明灯传·极乐之梦，鬼桥独立二维试玩。">
+<title>明灯传 · 鬼桥 | 二维试玩</title>
+<link rel="icon" href="./art/lantern.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./trial.css">
+<script defer src="./trial-state.js"></script>
+<script defer src="./trial.js"></script>
+</head>
+<body>
+<main id="game" class="game" aria-label="明灯传·极乐之梦 鬼桥试玩">
+ <section class="view" id="view" tabindex="0" aria-label="第一人称视野。拖动画面或用左右方向键观察。">
+  <img id="sceneArt" class="scene-art" src="./art/cross.webp" alt="雨夜里的灵佛镇十字路口" fetchpriority="high" draggable="false">
+  <div class="weather" aria-hidden="true"></div><div class="shade" aria-hidden="true"></div><div class="flame" aria-hidden="true"></div>
+  <button id="secondBeacon" class="beacon" type="button" hidden><span aria-hidden="true">›</span><b id="secondBeaconText"></b></button>
+  <button id="beacon" class="beacon" type="button" hidden><span aria-hidden="true">＋</span><b id="beaconText"></b></button>
+ </section>
+ <header class="mast">
+  <div class="identity"><span class="seal" aria-hidden="true">明<br>燈</span><div><div class="title">明灯传 <span>·</span> 极乐之梦</div><div class="edition">鬼桥 · 二维试玩</div></div></div>
+  <nav class="utilities" aria-label="游戏工具">
+   <button id="sound" type="button" aria-pressed="false" aria-label="打开环境音" title="环境音"><span aria-hidden="true" class="icon">♬</span><span class="wide">声音</span></button>
+   <button id="vision" type="button" aria-pressed="false" title="灵视 V"><span aria-hidden="true" class="icon">◈</span>灵视</button>
+   <button id="journal" type="button" title="手记 J"><span aria-hidden="true" class="icon">▤</span>手记 <small id="findCount">0</small></button>
+  </nav>
+ </header>
+ <div class="scene-title" aria-live="polite"><span id="sceneChapter"></span><h1 id="sceneName"></h1><p id="sceneDesc"></p></div>
+ <div class="pan" aria-label="转动视野"><button type="button" id="panLeft" aria-label="向左看">‹</button><span aria-hidden="true">◦</span><button type="button" id="panRight" aria-label="向右看">›</button></div>
+ <footer class="deck">
+  <div class="live"><span id="status" role="status">雨还没停。</span><span class="look-hint">拖动观察 · 点击调查</span></div>
+  <div id="actions" class="actions" aria-label="行动与路线"></div>
+  <div class="meta"><span>子时 · 灵佛镇</span><span id="saveStatus"></span></div>
+ </footer>
+</main>
+<audio id="rain" src="./art/rain.ogg" loop preload="none" aria-hidden="true"></audio>
+<dialog id="panel" class="panel" aria-labelledby="panelTitle"><article class="sheet"><header class="sheet-head"><div><span id="panelKicker" class="kicker"></span><h2 id="panelTitle"></h2></div><button class="close" id="close" type="button" aria-label="关闭">×</button></header><div id="panelBody" class="sheet-body"></div></article></dialog>
+</body>
+</html>
