@@ -18,3 +18,22 @@ test('comparison actually enforces both relevant physical clues and both correct
 test('malformed saves recover safely',()=>{
  assert.deepEqual(m.parse('{'),m.fresh());assert.equal(m.parse('{"scene":"other","receipt":"true","solved":true}').solved,false);
 });
+
+test('all five locations and the reverse crossing are accessible before inspecting or solving anything',()=>{
+ let s=m.fresh();
+ for(const room of ['bridge','center','far','center','bridge','cross','shop','cross','bridge','center','far','cross']){
+  s=m.move(s,room);assert.equal(s.scene,room);assert.equal(s.receipt,false);assert.equal(s.mark,false);assert.equal(s.solved,false);
+ }
+});
+test('far-bank clue is optional, cannot be picked up remotely and persists separately',()=>{
+ let s=m.fresh();assert.strictEqual(m.collect(s,'grave'),s);
+ for(const next of ['bridge','center','far'])s=m.move(s,next);
+ s=m.collect(s,'grave');assert.equal(s.grave,true);assert.equal(m.compare(s,'alley','lin').result,'missing');
+ assert.equal(m.parse(JSON.stringify(s)).grave,true);assert.equal(m.move(s,'cross').scene,'cross');
+});
+test('legacy saves keep room and puzzle progress; new angle and far bank restore',()=>{
+ const old=m.parse('{"scene":"shop","receipt":true,"mark":true,"solved":true,"ledger":"alley","tablet":"lin","sound":true}');
+ assert.equal(old.scene,'shop');assert.equal(old.solved,true);assert.equal(old.sound,true);assert.equal(old.grave,false);assert.equal(old.yaw,180);
+ const updated=m.parse(JSON.stringify({...old,scene:'center',yaw:733,grave:true}));
+ assert.equal(updated.scene,'center');assert.equal(updated.yaw,13);assert.equal(updated.grave,true);assert.equal(updated.solved,true);
+});
